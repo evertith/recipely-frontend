@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import ChatBubble from "../components/ChatBubble";
 import AiGenerating from "../components/AiGenerating";
 import { useApi } from "../hooks/useApi";
@@ -9,6 +9,11 @@ export default function AiChat() {
   const [input, setInput] = useState("");
   const [generating, setGenerating] = useState(false);
   const inputRef = useRef(null);
+  const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, generating]);
 
   async function handleSend(e) {
     e.preventDefault();
@@ -65,6 +70,7 @@ export default function AiChat() {
           <ChatBubble key={i} message={msg} />
         ))}
         {generating && <AiGenerating />}
+        <div ref={messagesEndRef} />
       </div>
 
       <form onSubmit={handleSend} className="chat-input-area">
