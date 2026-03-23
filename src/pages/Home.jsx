@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import RecipeCard from "../components/RecipeCard";
 import { useAuth } from "../context/AuthContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export default function Home() {
   const { user } = useAuth();
   const [recipes, setRecipes] = useState([]);
@@ -22,7 +24,7 @@ export default function Home() {
     if (search) params.set("search", search);
     if (selectedTag) params.set("tags", selectedTag);
 
-    fetch(`/api/recipes?${params}`)
+    fetch(`${API_BASE}/api/recipes?${params}`)
       .then((res) => res.json())
       .then((data) => {
         setRecipes(data.recipes || []);

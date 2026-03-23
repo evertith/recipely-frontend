@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
 const SocketContext = createContext(null);
 
 export function SocketProvider({ children }) {
@@ -19,7 +20,7 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const s = io("/", { auth: { token } });
+    const s = io(API_BASE || "/", { auth: { token } });
 
     s.on("connect", () => setConnected(true));
     s.on("disconnect", () => setConnected(false));

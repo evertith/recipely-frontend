@@ -3,6 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useApi } from "../hooks/useApi";
 import { useToast } from "../context/ToastContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export default function RecipeForm() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -25,7 +27,7 @@ export default function RecipeForm() {
 
   useEffect(() => {
     if (isEditing) {
-      fetch(`/api/recipes/${id}`)
+      fetch(`${API_BASE}/api/recipes/${id}`)
         .then((res) => res.json())
         .then((recipe) => {
           setForm({

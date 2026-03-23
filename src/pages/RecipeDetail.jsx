@@ -6,6 +6,8 @@ import { useAuth } from "../context/AuthContext";
 import { useApi } from "../hooks/useApi";
 import { useToast } from "../context/ToastContext";
 
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export default function RecipeDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -17,7 +19,7 @@ export default function RecipeDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/recipes/${id}`)
+    fetch(`${API_BASE}/api/recipes/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setRecipe(data);
