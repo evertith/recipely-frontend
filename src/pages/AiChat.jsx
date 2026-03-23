@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import ChatBubble from "../components/ChatBubble";
 import AiGenerating from "../components/AiGenerating";
 import { useApi } from "../hooks/useApi";
@@ -8,6 +8,7 @@ export default function AiChat() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [generating, setGenerating] = useState(false);
+  const inputRef = useRef(null);
 
   async function handleSend(e) {
     e.preventDefault();
@@ -40,6 +41,7 @@ export default function AiChat() {
       ]);
     } finally {
       setGenerating(false);
+      setTimeout(() => inputRef.current?.focus(), 0);
     }
   }
 
@@ -67,6 +69,7 @@ export default function AiChat() {
 
       <form onSubmit={handleSend} className="chat-input-area">
         <input
+          ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask the AI chef..."

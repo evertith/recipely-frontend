@@ -1,3 +1,5 @@
+import Markdown from "react-markdown";
+
 export default function ChatBubble({ message }) {
   const isUser = message.role === "user";
 
@@ -6,7 +8,13 @@ export default function ChatBubble({ message }) {
       {!isUser && message.queryType && (
         <div className="pipeline-badge">{message.queryType}</div>
       )}
-      <div style={{ whiteSpace: "pre-wrap" }}>{message.content}</div>
+      {isUser ? (
+        <div style={{ whiteSpace: "pre-wrap" }}>{message.content}</div>
+      ) : (
+        <div className="markdown-content">
+          <Markdown>{message.content}</Markdown>
+        </div>
+      )}
       {!isUser && message.addedItems && message.addedItems.length > 0 && (
         <div style={{ marginTop: "0.5rem", display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
           {message.addedItems.map((item) => (
